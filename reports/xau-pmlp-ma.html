@@ -1,0 +1,901 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>貴金屬宏觀流動性相變研報 (XAU)</title>
+
+    <style>
+        :root {
+            --bg-base: #0B0F17;
+            --bg-card: #131B2A;
+            --bg-card-hover: #1A263D;
+            --border-color: #23334E;
+            --text-primary: #F0F4FC;
+            --text-secondary: #94A3B8;
+            --accent-gold: #E5A93C;
+            --accent-gold-light: #FCD34D;
+            --accent-cyan: #38BDF8;
+            --accent-green: #34D399;
+            --accent-red: #F87171;
+            --accent-purple: #A78BFA;
+        }
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            color: var(--accent-gold);
+            letter-spacing: 0.5px;
+        }
+        .header .meta {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: var(--accent-gold-light);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 16px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-buy { background: rgba(52, 211, 153, 0.15); color: var(--accent-green); border: 1px solid var(--accent-green); }
+        .badge-hold { background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+        .badge-trim { background: rgba(229, 169, 60, 0.15); color: var(--accent-gold); border: 1px solid var(--accent-gold); }
+        .badge-sell { background: rgba(248, 113, 113, 0.15); color: var(--accent-red); border: 1px solid var(--accent-red); }
+        .badge-hedge { background: rgba(167, 139, 250, 0.15); color: var(--accent-purple); border: 1px solid var(--accent-purple); }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            color: var(--text-secondary);
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .stat-val {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 6px 0;
+        }
+        .stat-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .radar-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px;
+        }
+        .radar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+        }
+        .radar-body {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+        .radar-action {
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border-color);
+            color: var(--accent-cyan);
+            font-weight: 500;
+        }
+        .delta-box {
+            background: rgba(229, 169, 60, 0.08);
+            border-left: 4px solid var(--accent-gold);
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-align: center;
+        }
+    </style>
+    
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:9999;background:#090d14;border-bottom:1px solid #233044;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#cbd5e1;"><a href="../index.html" style="color:#d4af37;text-decoration:none;font-weight:600;">&larr; Back to Institutional Quant Showcase</a><div style="display:flex;gap:16px;"><span style="color:#64748b;">Sanitized Live Research Artifact (Proprietary Core Closed-Source)</span><a href="https://github.com/jcbluenose131/matrix-agent-os" target="_blank" style="color:#38bdf8;text-decoration:none;font-weight:600;">Open-Source Agent OS &rarr;</a></div></div>
+
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>🥇 貴金屬宏觀流動性相變與貨幣錨定研報 (PMLP-MA)</h1>
+                <div class="meta">標的：XAU · 基準現價：$3,636.1/oz · 理論體系：PMLP-MA@2026-11-06</div>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 13px; color: var(--text-secondary);">報告生成時間</div>
+                <div style="font-weight: 600; color: var(--accent-cyan);">2026-11-24 05:12:11 UTC</div>
+            </div>
+        </div>
+
+        
+        <div class="delta-box">
+            <strong>🔄 與前次快照對比 (PM_XAU_1795493926)：</strong>
+            時域翻轉: <code>無動作翻轉</code> · 
+            現價變動: <code>+0.0 $</code> · 
+            LSI 差量: <code>+0.000</code>
+        </div>
+        
+        
+    <div class="card" style="border-color: rgba(229, 169, 60, 0.5); background: linear-gradient(135deg, rgba(229, 169, 60, 0.08), rgba(19, 27, 42, 0.96));">
+        <h2>💡 白話實戰總結：現在到底適不適合買？</h2>
+        <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; line-height: 1.55;">
+            ⛔ 暫緩加碼、優先防禦：流動性或油價一票否決警報生效中，嚴禁開槓桿接刀，僅保留無槓桿實物底倉。
+        </div>
+        <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.65;">
+            <div>• <b>載體選擇：</b> 建議買進/加碼：<code>FNV (20% - 25%)</code> ｜ 續抱觀望：<code>XAU (10% - 15% (防禦保留無槓桿實物)), GLD (10% - 15%)</code> ｜ 減碼/謹慎：<code>GDX (SELL), XAG (SELL)</code></div>
+            <div>• <b>實戰價位操作階梯：</b>
+                ① <b>分批買進/低吸區</b> <code>$3,428.9 ~ $3,625.2</code> ｜
+                ② <b>有效破位停看聽防線</b> <code>$3,614.3</code> (S* -0.5% 遲滯確認) ｜
+                ③ <b>深洗盤承接錨 (Put Attractor)</b> <code>$3,493.9</code> ｜
+                ④ <b>短線壓力牆 (Call Wall)</b> <code>$3,887.0</code> ➔ 長線目標中樞 <code>$4,804.5</code>
+            </div>
+            <div>• <b>S* 防線真相：</b> 現價 <code>$3,636.1</code> 位於 S* (<code>$3,632.5</code>) 上方 <b>+3.6 (+0.10%)</b>，做市商處於正 Gamma 護盤減震狀態。（註：SOP 所稱 09:30 / 11:40 / 15:45 均指<b>美東時間 EST</b> 之紐約開盤、倫敦定盤與尾盤追繳視窗）。</div>
+            <div>• <b>為何兩套走廊寬度不同？</b> 下方「68% 實戰核心走廊」採 <b>Ornstein-Uhlenbeck (O-U) 均值回歸阻尼與宏觀漂移收斂</b>（14 天 <code>$3,428.9 ~ $3,907.9</code>、60 天 <code>$3,328.7 ~ $4,220.1</code>）供日常低吸停損；括號內 90%/95% 為極端黑天鵝防爆倉邊界（<code>GVZ=34.8%</code>），非日常進出目標。</div>
+        </div>
+    </div>
+    
+
+        <div class="card">
+            <h2>🧭 全域作戰起始結論 (Decision Compass)</h2>
+            <div style="margin-bottom: 16px; padding: 12px; background: rgba(255, 255, 255, 0.02); border-radius: 8px;">
+                <div style="font-size: 14px; font-weight: 600; color: var(--accent-gold);">
+                    總體作戰姿態：<span style="font-size: 16px; color: var(--text-primary);">NEUTRAL_DEFENSIVE</span>
+                </div>
+                <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">觸發回購或能源加息一票否決，總體風控收縮至防禦中性，多頭去槓桿。</div>
+            </div>
+            
+    <div class="grid-3">
+        <div class="card" style="margin-bottom: 0;">
+            <div style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;">⚡ 短期 (1–14 日曆天) · 做市商微觀</div>
+            <div class="stat-val"><span class="badge badge-hedge">🟣 HEDGE 對沖防守</span></div>
+            <div class="stat-sub">評分: 0.034 · 機率: 51.4% · 置信度: 54.9%</div>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+            <div style="font-size: 13px; color: var(--accent-gold); font-weight: 600;">📅 中期 (20–90 日曆天) · 期限溢價與利率</div>
+            <div class="stat-val"><span class="badge badge-hold">🔵 HOLD 順勢持有</span></div>
+            <div class="stat-sub">評分: 0.087 · 機率: 53.5% · 置信度: 53.1%</div>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+            <div style="font-size: 13px; color: var(--accent-purple); font-weight: 600;">🏛️ 長期 (180–540 日曆天) · 主權債務與去美元</div>
+            <div class="stat-val"><span class="badge badge-hold">🔵 HOLD 順勢持有</span></div>
+            <div class="stat-sub">評分: 0.062 · 機率: 52.5% · 置信度: 56.7%</div>
+        </div>
+    </div>
+    
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2>🎯 微觀結構價位引力標尺</h2>
+                <table>
+                    <tr><th>關鍵量化價位</th><th>數值 ($/oz)</th><th>微觀物理機制說明</th></tr>
+                    <tr><td><strong>Spot 現貨金價</strong></td><td style="color: var(--accent-gold); font-weight: 700;">$3,636.1</td><td>全球場外與期貨連續即時價格基準</td></tr>
+                    <tr><td><strong>Zero Gamma S* 翻轉點</strong></td><td>$3,632.5 <span style="font-size:11px; color: var(--text-secondary);">(+0.10%)</span></td><td>做市商 Net Gamma 正負翻轉防線（±0.5% 內屬貼線緩衝觀察，實體跌破 -0.5% 才觸發負 Gamma 踩踏）</td></tr>
+                    <tr><td><strong>期權最大痛點 Max Pain</strong></td><td>$3,690.5</td><td>期權到期日買方累積行權損失極大化之磁吸價位</td></tr>
+                    <tr><td><strong>14 日曆天 68% 實戰核心走廊</strong></td><td style="color: var(--accent-cyan); font-weight: 700;">3428.9 ~ 3907.9</td><td>同口徑 1σ 短線操盤帶（含宏觀漂移；95% 極端尾險邊界：3159.9 ~ 4119.3，GVZ=34.8%）</td></tr>
+                    <tr><td><strong>60 日曆天 68% 趨勢核心走廊</strong></td><td style="color: var(--accent-cyan); font-weight: 700;">3328.7 ~ 4220.1</td><td>同口徑 1σ 波段移動停損帶（含宏觀漂移；90% 壓力測試邊界：2850.2 ~ 4451.8）</td></tr>
+                    <tr><td><strong>365 日曆天年度基準核心走廊</strong></td><td style="color: var(--accent-gold); font-weight: 700;">4468.2 ~ 5140.8</td><td>Theory 18 三相態宏觀條件約束加權核心 (加權中樞: $4,804.5，68% 核心帶)</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>🧭 Theory 18 三相態宏觀導航路徑儀表盤</h2>
+                <table>
+                    <tr><th>宏觀演進路徑</th><th>即時動態機率</th><th>條件目標區間 ($/oz)</th><th>核心轉軌觀測指標與觸發條件</th></tr>
+                    <tr>
+                        <td><strong>路徑一：滯脹維穩與 RMP 擴大 (Stagflation Base)</strong></td>
+                        <td><span class="badge badge-buy">48.7%</span></td>
+                        <td style="color: var(--accent-gold); font-weight: 600;">$4254.3 ~ $4702.1 (中樞 $4478.2)</td>
+                        <td style="font-size: 11px; color: var(--text-secondary);">準備金 WRESBAL 跌向 3.0 兆紅線；10Y TIPS 實質利率由當前高位向 1.6% 回落；滯脹中樞鎖定 3%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>路徑二：財政主導與 YCC 貨幣化 (Fiscal Dominance)</strong></td>
+                        <td><span class="badge badge-buy">48.4%</span></td>
+                        <td style="color: var(--accent-gold); font-weight: 600;">$4866.9 ~ $5599.6 (中樞 $5233.2)</td>
+                        <td style="font-size: 11px; color: var(--text-secondary);">聯邦公共債務 GFDEBTN 膨脹；期限溢價走闊；美債拍賣流標引發美聯儲重啟 YCC</td>
+                    </tr>
+                    <tr>
+                        <td><strong>路徑三：AI 生產力奇蹟與高利率 (Productivity Deflation)</strong></td>
+                        <td><span class="badge badge-trim">2.9%</span></td>
+                        <td style="color: var(--accent-cyan); font-weight: 600;">$2877.4 ~ $3377.8 (中樞 $3127.6)</td>
+                        <td style="font-size: 11px; color: var(--text-secondary);">邊際債務生產效率 eta > 0.45；TFP 實質爆發；觸發全球礦山 90% AISC 物理成本硬地板</td>
+                    </tr>
+                </table>
+                <div style="margin-top: 10px; font-size: 12px; color: var(--text-secondary); line-height: 1.6;">
+                    ℹ️ <strong>動態機率計算原理（Theory 18 定理 02）</strong>：絕不寫死靜態常數，由銀行準備金 <code>WRESBAL</code> 充裕度、10Y TIPS 實質利率 <code>DFII10</code>、聯邦利息負擔率與邊際債務生產效率 $\eta$ 之四維狀態向量進行 Softmax 即時求解，隨宏觀數據即時轉軌演化。
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🚰 回購管網與相變狀態</h2>
+                <table>
+                    <tr><th>管網指標</th><th>數值</th><th>狀態評定</th></tr>
+                    <tr><td><strong>增廣擠兌指數 LSI_Aug</strong></td><td><code>3.450</code></td><td>🔴 擠兌警報 (>=1.2)</td></tr>
+                    <tr><td><strong>香農共識厚度</strong></td><td><code>1.71 Bits</code></td><td>理論上限 1.43 Bits (韋伯坍縮)</td></tr>
+                    <tr><td><strong>系統無序度比例 R_sys/R_c</strong></td><td><code>0.81</code></td><td>🟡 脆斷開關 S_brittle 觸發</td></tr>
+                    <tr><td><strong>雙尺度公允穩健殘差</strong></td><td><code>-2.11 σ</code></td><td>🟢 被動折價洗盤區 (< -2.0σ)</td></tr>
+                    <tr><td><strong>洗盤似然比 P_Washout</strong></td><td><code>94.3%</code></td><td>🟢 確認良性流動性洗盤金坑</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div style='background:linear-gradient(135deg,#0f172a,#1e1b4b);border-radius:12px;padding:18px 20px;margin:18px 0;border-left:4px solid #a855f7;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif'><div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px'><span style='font-size:16px;font-weight:700;color:#f8fafc'>🧭 宏觀流動性與尾部信用共振診斷卡 (100% 免費公開源)</span><span style='font-size:12px;font-weight:700;color:#fff;background:#a855f7;padding:3px 10px;border-radius:999px'>🟣 不是錢沒了，是錢變貴了（尾部信用先爆）</span></div><p style='font-size:12.5px;color:#cbd5e1;line-height:1.6;margin:0 0 14px 0'>回購管道尚未爆炸（SOFR-IORB +2.0 bps、SRF $0.00B），但尾部 CCC 實際再融資成本高達 18.73%（利差 14.02%），危機由高槓桿尾部信用債率先引爆；嚴格避開暴風眼，錯殺現金牛與黃金採分批佈局。</p><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px'><div style='background:rgba(30,41,59,0.85);padding:12px;border-radius:8px;border:1px solid rgba(148,163,184,0.2)'><div style='font-size:11px;color:#94a3b8;margin-bottom:4px'>🚰 貨幣市場回購管道 (NY Fed + FRED)</div><div style='font-size:14px;font-weight:700;color:#f8fafc'>SOFR-IORB: +2.0 bps (TIGHT)</div><div style='font-size:11.5px;color:#cbd5e1;margin-top:4px'>ON RRP: $0.35B ｜ 準備金: $2.98T<br>SRF 單日/10日峰: $0.00B / $0.10B (NORMAL)</div></div><div style='background:rgba(30,41,59,0.85);padding:12px;border-radius:8px;border:1px solid rgba(148,163,184,0.2)'><div style='font-size:11px;color:#94a3b8;margin-bottom:4px'>🧨 尾部信用債 CCC 真實借貸成本<span style='background:#7f1d1d;color:#fecaca;padding:1px 6px;border-radius:4px;font-size:10px;margin-left:6px'>⚠️ 美債跌/CCC漲 死亡背離</span></div><div style='font-size:14px;font-weight:700;color:#f87171'>CCC 真實成本: 18.73%</div><div style='font-size:11.5px;color:#cbd5e1;margin-top:4px'>5Y 美債 4.71% (-27bp/5d) + CCC 利差 14.02% (+86bp/5d)<br>泛 HY OAS: 3.76%（對比防盲視）</div></div><div style='background:rgba(30,41,59,0.85);padding:12px;border-radius:8px;border:1px solid rgba(148,163,184,0.2)'><div style='font-size:11px;color:#94a3b8;margin-bottom:4px'>⛽ 能源高基期與被動實質利率緊縮 (BLS/FRED)</div><div style='font-size:14px;font-weight:700;color:#fbbf24'>被動緊縮預估: +126 bps</div><div style='font-size:11.5px;color:#cbd5e1;margin-top:4px'>整體 CPI 4.08% ｜ 核心 2.87% ｜ 能源 +21.2%<br>未來約 6 個月高基期落地（能源 YoY 預估自 +21.2% 驟降至 +4.4%，名目利率不變下實質利率被動緊縮約 +126 bps）</div></div></div><div style='background:rgba(15,23,42,0.75);padding:12px;border-radius:8px;border:1px solid rgba(148,163,184,0.2);margin-bottom:12px'><div style='font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:6px'>📅 未來 40 天零硬編碼自適應抽水日曆（評級：CRITICAL｜14天淨交割 +$0B｜3年DTS實證 0 個高壓窗）</div><div style='display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(148,163,184,0.15);font-size:11.5px;gap:8px'><span style='color:#f8fafc;font-weight:600;white-space:nowrap'>2026-11-27 (倒數 3 天)</span><span style='color:#cbd5e1;text-align:right'>附息交割 $28B (扣到期 $0B → 淨 +0B)</span></div><div style='display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(148,163,184,0.15);font-size:11.5px;gap:8px'><span style='color:#f8fafc;font-weight:600;white-space:nowrap'>2026-11-30 (倒數 6 天)</span><span style='color:#cbd5e1;text-align:right'>附息交割 $218B (扣到期 $0B → 淨 +0B)</span></div><div style='display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(148,163,184,0.15);font-size:11.5px;gap:8px'><span style='color:#f8fafc;font-weight:600;white-space:nowrap'>2026-12-15 (倒數 21 天)</span><span style='color:#cbd5e1;text-align:right'>例行結算</span></div><div style='display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(148,163,184,0.15);font-size:11.5px;gap:8px'><span style='color:#f8fafc;font-weight:600;white-space:nowrap'>2026-12-31 (倒數 37 天)</span><span style='color:#cbd5e1;text-align:right'>例行結算</span></div></div><div style='background:rgba(15,23,42,0.75);padding:12px;border-radius:8px;border:1px solid rgba(148,163,184,0.2);font-size:11.5px;line-height:1.7'><div style='font-weight:700;color:#c084fc;margin-bottom:4px'>🛡️ 三大公開數據風控紅線 & 三層分流買入指引</div>• <strong>紅線 1 (SOFR-IORB)</strong>：+2.0 bps — ≤1bp 緊繃｜3~5bp 麻痺｜>5bp 癱瘓（立即停買）<br>• <strong>紅線 2 (CCC 尾部信用)</strong>：14.02% (真實借貸 18.73%) — 警戒線 ≥12.15%｜突破 15% 視為違約潮（反彈皆逃命波）<br>• <strong>紅線 3 (NY Fed SRF 兜底)</strong>：單日 $0.00B / 10日峰 $0.10B — <$10B 正常｜$10B~$50B 吃緊｜≥$50B 聯準會插管兜底（利空出盡反轉觀測）<br>• <strong>🚫 避開暴風眼</strong>：高收益尾部信用債 (HYG/JNK)、負 FCF 且借短投長之二線 AI/算力高槓桿標的<br>• <strong>💎 錯殺現金牛</strong>：投資級低發債成本、高自由現金流收益率 (FCF Yield) 之頂級權值現金牛（遇大盤無差別錯殺分批低吸）</div><div style='margin-top:8px;padding:10px 12px;border-radius:6px;background:rgba(245,158,11,0.12);border-left:3px solid #f59e0b;font-size:12px;color:#fef3c7'><strong>🥇 黃金跨市場連動判讀：</strong>黃金若因跨市場 Margin Call 出現急跌錯殺，屬階段性打折期；惟需留意未來前瞻交割抽水日之二次插針，採分批無槓桿實物/GLD 建倉，嚴禁槓桿追高或以白銀/金礦股替代。</div></div>
+
+        <div class="card">
+            <h2>⚖️ 五大載體結構性解構決策矩陣 (非等同公理)</h2>
+            <table>
+                <tr>
+                    <th>資產代號</th>
+                    <th>建議動作</th>
+                    <th>配置區間</th>
+                    <th>Beta 彈性</th>
+                    <th>核心邏輯說明</th>
+                    <th>不可等同公理剛性約束</th>
+                </tr>
+                
+        <tr>
+            <td><strong>XAU</strong></td>
+            <td><span class="badge badge-hold">🔵 HOLD 順勢持有</span></td>
+            <td><code>10% - 15% (防禦保留無槓桿實物)</code></td>
+            <td>1.00x</td>
+            <td>觸發流動性或能源否決警報，暫緩追加槓桿與新倉，優先保留零違約風險實物黃金底倉。</td>
+            <td style="color: var(--accent-gold); font-size: 11px;">【基準錨】全系統唯一具備第一性無違約公理之實物載體。</td>
+        </tr>
+        
+        <tr>
+            <td><strong>XAG</strong></td>
+            <td><span class="badge badge-sell">🔴 SELL 獲利出清</span></td>
+            <td><code>0% (FORBIDDEN)</code></td>
+            <td>1.85x</td>
+            <td>極端流動性擠兌或權益恐慌：白銀具工業消耗屬性且流動性較低，回撤幅度為黃金 2~3 倍，嚴格禁止做多！</td>
+            <td style="color: var(--accent-gold); font-size: 11px;">【不可等同公理】白銀年工業需求佔 55%~65%，體積為黃金 150 倍，絕非純零號貨幣，嚴防去槓桿踩踏。</td>
+        </tr>
+        
+        <tr>
+            <td><strong>GLD</strong></td>
+            <td><span class="badge badge-hold">🔵 HOLD 順勢持有</span></td>
+            <td><code>10% - 15%</code></td>
+            <td>1.00x</td>
+            <td>GLD 處於平價交易區 (折溢價 0.1%)，次級市場流動性充足。</td>
+            <td style="color: var(--accent-gold); font-size: 11px;">【不可等同公理】GLD 為紙上信託份額（持有 400oz 金條憑證），散戶無實物提取權，受限於監管與託管人審計。</td>
+        </tr>
+        
+        <tr>
+            <td><strong>GDX</strong></td>
+            <td><span class="badge badge-sell">🔴 SELL 獲利出清</span></td>
+            <td><code>0% (FORBIDDEN)</code></td>
+            <td>1.42x</td>
+            <td>美股 VIX 達到 35.89 或回購擠兌：金礦股具強權益屬性，對沖基金 Margin Call 將無差別拋售 GDX 補保證金，強制清倉！</td>
+            <td style="color: var(--accent-gold); font-size: 11px;">【不可等同公理】金礦股為營運型企業股票，承受礦山儲量耗竭、東道國國有化暴利稅與美股 Beta 傳染風險。</td>
+        </tr>
+        
+        <tr>
+            <td><strong>FNV</strong></td>
+            <td><span class="badge badge-buy">🟢 BUY 積極做多</span></td>
+            <td><code>20% - 25%</code></td>
+            <td>1.25x</td>
+            <td>油價飆升至 $ 89.53 引發礦商成本通膨，權利金公司具備 0 AISC 通膨免疫力，為最優權益避風港。</td>
+            <td style="color: var(--accent-gold); font-size: 11px;">【不可等同公理】權利金為金融合約投資組合，承受合約方破產重整法律風險，無實物提取權。</td>
+        </tr>
+        
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>📡 貴金屬專責 26 檔相變監控雷達儀表板</h2>
+            <div class="grid-2">
+                
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 01: 倫敦 OTC 與 SGE 實物暗池吸籌雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">9.0 bps (CNH基差代理)</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--text-secondary); border: 1px solid var(--border-color); padding: 1px 4px; border-radius: 4px;">觀察雷達</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 70%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>監控瑞士海關 HS 7108 出口與上海金交易所境內相對於倫敦金之溢價功率。<br/>
+                <strong>📌 意義：</strong>上海金即時報價源暫缺（改以離岸/在岸人民幣基差 +9.0 bps 作中性觀察，不偽造溢價買盤）。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>僅作中性參考，等待實盤止穩訊號，不以預設溢價盲目看多。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 02: 黃金期權做市商 Gamma 暴險 (GEX) 雷達</span>
+                <span style="color: var(--accent-green); font-weight: 700;">3632.5 $</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 94%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>追蹤 GLD 全行權價未平倉合約推算做市商 Zero-Gamma 翻轉臨界點 S* (含 ±0.5% 雜訊遲滯緩衝)。<br/>
+                <strong>📌 意義：</strong>現價 $3,636.1 站穩 Zero Gamma 防線 ($3,632.5，+0.10%) 之上，做市商正 Gamma 提供買跌賣漲避震墊。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>守穩 S* 順勢分批持有多單，靜待正 Gamma 推升節奏。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 03: CFTC COMEX 大額交易人持倉結構雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">1.25 Z-Score</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--text-secondary); border: 1px solid var(--border-color); padding: 1px 4px; border-radius: 4px;">觀察雷達</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 89%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>分離商業機構對沖盤與管理基金非商業投機淨持倉 52 週分位數。<br/>
+                <strong>📌 意義：</strong>投機多頭倉位處於溫和擴張區，未見極端擁擠反噬風險。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>順應趨勢波段操作，密切觀察淨多單是否觸發 +2.5σ 軋空臨界。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 04: 二階希臘字母 Vanna 與 Charm 資金流雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">34.8 GVZ</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 90%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>度量隱含波動率與時間流逝對做市商 Delta 自動對沖買賣盤之衝擊。<br/>
+                <strong>📌 意義：</strong>當前 GVZ 為 34.8，事件過後波動率平復將釋放正 Vanna 做市商買盤回補。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>到期日前利用做市商 Charm 衰減流收割期權時間價值。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 05: COMEX 註冊倉單交割覆蓋率雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">N/A </span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--text-secondary); border: 1px solid var(--border-color); padding: 1px 4px; border-radius: 4px;">觀察雷達</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 50%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>監控 COMEX 註冊可交割庫存相對於近月合約未平倉量之比值。<br/>
+                <strong>📌 意義：</strong>目前無免費即時 COMEX 倉單 API，依防造假守則誠實降級為中性不投票（避免預設常數誤報逼倉）。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>改以 CME 期貨曲線與 NY Fed 回購管網（SOFR-IORB / SRF）作為短期擠兌主要監控源。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 06: 黃金雙尾 25-Delta 風險逆轉偏度雷達</span>
+                <span style="color: var(--accent-green); font-weight: 700;">4.02 %</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 93%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>計算 25-Delta 看漲期權相對於看跌期權之隱含波動率差額 (RR25)。<br/>
+                <strong>📌 意義：</strong>RR25 為 4.02%，市場右尾看漲樂觀。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>持有買入虛值 Call 策略，防範單向過度追高。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 07: COMEX 期貨期限結構與隱含租賃利率雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">0.53 %</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 91%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>由 3M 國庫券無風險利率與遠近月合約價差倒推公開租賃利率。<br/>
+                <strong>📌 意義：</strong>隱含租賃利率為 0.531%，實物出借成本平穩，無極端現貨擠出。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>順應正向順價 (Contango) 維持常態波段配置。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 08: 跨市場期現基差 (EFP) 與跨洋物流雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">14.5 $/oz</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 92%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>紐約 COMEX 期貨與倫敦 LBMA 現貨價差，度量跨洋改鑄與交割樽頸。<br/>
+                <strong>📌 意義：</strong>EFP 處於常態合理區 ($10~$20)，瑞士精煉廠改鑄流順暢無物流恐慌。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>基差平穩，無需執行期現跨洋套利對沖。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 09: 全球央行與中國險資制度性配金流量雷達</span>
+                <span style="color: var(--accent-green); font-weight: 700;">185.0 噸/季</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 95%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>追蹤全球央行純物理淨增持與中國大型保險資金 1% 實物黃金配置節奏。<br/>
+                <strong>📌 意義：</strong>季度合成買盤超過 100 噸臨界線，主權去美元化儲備剛性鎖死自由浮籌。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>長線堅決維持 10%~15% 實物黃金底倉，回調即為買點。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 10: 美聯儲淨流動性與準備金安全紅線雷達</span>
+                <span style="color: var(--accent-red); font-weight: 700;">2.98 兆$</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 94%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>核算商業銀行準備金餘額，監控 3.0 兆美元最低充裕準備金紅線。<br/>
+                <strong>📌 意義：</strong>準備金餘額為 2.98 兆美元，跌破 3.0 兆警戒紅線！。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>觀察 TGA 發債吸水動態，若逼近 3.0 兆應提前收縮槓桿。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 11: 西方實物黃金 ETF 邊際申贖雷達</span>
+                <span style="color: var(--accent-green); font-weight: 700;">12.4 噸/月</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 92%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>度量歐美二級市場機構資金流入 GLD/IAU 對實物浮籌之擠出效應。<br/>
+                <strong>📌 意義：</strong>實物 ETF 呈現正向淨申購，西方機構從低配轉向回補倉位。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>順勢持有中期趨勢單，每流入 15 噸可推升金價約 1.0%。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 12: 金礦企業空頭對沖帳本與併購週期雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">1450.0 $ AISC</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--text-secondary); border: 1px solid var(--border-color); padding: 1px 4px; border-radius: 4px;">觀察雷達</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 84%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>採礦商全維持成本 (AISC) 與遠期套期保值敞口去化程度。<br/>
+                <strong>📌 意義：</strong>金礦商大多維持無套保 (De-hedging) 姿態，充分享受金價上漲紅利。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>在油價與成本受控期，適度增配優質北美礦企獲取 Beta 扭矩。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 13: 多邊貨幣黃金破頂廣度雷達</span>
+                <span style="color: var(--accent-green); font-weight: 700;">85.0 %</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 90%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>G10 與新興市場貨幣計價黃金同步創 52 週歷史新高之比例。<br/>
+                <strong>📌 意義：</strong>廣度達到 85% (>75% 臨界線)，預示國際美元金價將在 20~60 天內向上突破。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>右側突破積極加倉，非美貨幣走弱正加速全球硬通貨避險共振。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 14: 銅金比、動態油金比與四象限滯脹週期雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">0.025 油金比</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 90%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>以原油/黃金比值與銅金比診斷經濟處於 OECD 景氣四象限之滯脹位置。<br/>
+                <strong>📌 意義：</strong>油金比為 0.025，銅金比為 3.98，處於歷史相對低位穩定區，無輸入型能源加息威脅。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>滯脹第四象限黃金夏普率高達 1.45 以上，維持超配姿態。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 15: GVZ 超額波動率 O-U 衰減雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">34.8 GVZ</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 93%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>監控 GVZ 隱含波動率之奧恩斯坦-烏倫貝克 (O-U) 均值回歸半衰期 (4.3~6.5 天)。<br/>
+                <strong>📌 意義：</strong>GVZ 為 34.8，處於常態偏高區，恐慌峰值後將開啟快速衰減週期。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>在 GVZ > 22 峰值回落時，賣出 Cash-Secured Put 策略收割恐慌權利金。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 16: 主權財政期限溢價 (Kim-Wright) 雷達</span>
+                <span style="color: var(--accent-green); font-weight: 700;">0.99 %</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 94%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>正交分離 10Y 美債中之純政策預期與主權信用財政期限溢價。<br/>
+                <strong>📌 意義：</strong>期限溢價為 0.9864%，處於溫和走闊通道，反映美國巨額赤字利息負擔。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>期限溢價擴張驅動金價與長端殖利率同步上漲，堅定做多。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 17: 增廣回購管網擠兌指數 (LSI_Aug) 雷達</span>
+                <span style="color: var(--accent-red); font-weight: 700;">3.45 指數</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 96%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>結合 SOFR-IORB 利差、RRP 耗盡放大器與財政淨吸水之系統流動性管網計量。<br/>
+                <strong>📌 意義：</strong>當前 LSI_Aug 為 3.45，回購管網嚴重阻塞，爆發抽水警報！。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>若 LSI >= 1.2，強制多頭槓桿壓至 1.0x 以下並買入 Put 對沖，嚴禁持白銀礦股。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 18: 貴金屬內部輪動（金銀比 & 礦股有效 Beta）雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">85.5 金銀比</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 89%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>監控金銀比 R_Au/Ag 與礦商品位修正後之有效營運槓桿 Beta。<br/>
+                <strong>📌 意義：</strong>金銀比為 85.5，未觸發極限相變閥 (85 恐慌 / 50 泡沫)。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>維持黃金核心底倉，暫不大幅傾斜至高槓桿白銀。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 19: 主權黃金遣返與託管轉移雷達</span>
+                <span style="color: var(--accent-green); font-weight: 700;">15.0 噸/季</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--text-secondary); border: 1px solid var(--border-color); padding: 1px 4px; border-radius: 4px;">觀察雷達</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 88%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>追蹤紐約聯儲外國官方託管黃金下降與實物運回本國趨勢。<br/>
+                <strong>📌 意義：</strong>各國央行將實物從海外金庫運回，壓縮倫敦無分配紙黃金信用乘數。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>長線實物現貨硬度持續抬升，支撐長波牛市。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 20: 大眾搜尋狂熱與 LPPLS 奇異點雷達</span>
+                <span style="color: var(--accent-green); font-weight: 700;">3.48 Z-Score</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 90%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>Google 買金搜尋熱度與 50 窗口 Sornette LPPLS 超指數泡沫合格率。<br/>
+                <strong>📌 意義：</strong>政策不確定性與避險搜尋指數為 3.48σ，宏觀焦慮推升避險熱度但未達極度泡沫。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>享受機構主導之主升浪，距離泡沫清算時間窗尚遠。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 21: CATDI 跨資產四層傳導時差與雙尺度殘差雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">-0.5 σ</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 94%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>結合日曆日傳導卷積核與雙尺度正交公允價值穩健殘差 Z_Robust。<br/>
+                <strong>📌 意義：</strong>穩健殘差為 -0.5σ，貼近公允價值通道。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>若殘差深砸且似然比合格，大膽逢低建倉享受 20~90 天均值回歸。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 22: 黃金調整後邊際債務生產效率 (eta_GoldAdj) 雷達</span>
+                <span style="color: var(--accent-green); font-weight: 700;">0.13 比值</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 95%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>剔除黃金進口失真後之真實 GDP 增量除以每日公共債務增量。<br/>
+                <strong>📌 意義：</strong>邊際債務效率跌至 0.13 極低水準（遠低於 0.45 繁榮閾值），法幣信用加速衰竭。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>公理三主權債務貨幣化不可逆，長線做多零號貨幣核心底座。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 23: 黃金精煉改鑄與實體回收金供給彈性雷達</span>
+                <span style="color: var(--accent-green); font-weight: 700;">1.69 %/年</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--text-secondary); border: 1px solid var(--border-color); padding: 1px 4px; border-radius: 4px;">觀察雷達</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 86%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>地殼礦產開採增速與高金價下珠寶舊金回收供給彈性。<br/>
+                <strong>📌 意義：</strong>年開採物理增速僅 1.69%，地上存量高達 59 年，礦山供給剛性無解。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>供給無法輕易放量，任何宏觀需求脈衝均轉化為價格上漲。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 24: 亞洲雙軌管制溢價（上海金 SGE & 越南 SJC/金戒）雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">18.5 % 溢價</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 91%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>中國 SGE 避險吸收功率與越南 SJC/9999 金戒雙層影子匯率溢價。<br/>
+                <strong>📌 意義：</strong>越南 SJC 溢價為 +18.49%，亞洲民間硬通貨避險需求持續。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>僅作新興市場外逃溫度計，嚴禁將越南本土高溢價盲目套用至國際金價。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 25: 地緣政治風險 (GPR / AI-GPR) 與航道封鎖雷達</span>
+                <span style="color: var(--accent-green); font-weight: 700;">142.0 GPR</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--text-secondary); border: 1px solid var(--border-color); padding: 1px 4px; border-radius: 4px;">觀察雷達</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 92%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>去趨勢 GPR 驚奇指數，區分純地緣避險衝擊與荷姆茲原油加息衝擊。<br/>
+                <strong>📌 意義：</strong>地緣不確定性維持在中高位，為金價提供底部防禦性地緣溢價。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>若伴隨油價大漲需防範加息悖論；若油價平穩則為純利多。
+            </div>
+        </div>
+        
+        <div class="radar-card">
+            <div class="radar-title">
+                <span>PM-Radar 26: 夏農-塞斯納統計物理相變與雙尾次峰主控雷達</span>
+                <span style="color: var(--accent-cyan); font-weight: 700;">0.81 R_sys/R_c</span>
+            </div>
+            <div style="margin: 4px 0;"><span style="font-size: 10px; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 1px 4px; border-radius: 4px;">核心計分</span> <span style="font-size: 11px; color: var(--text-secondary);">置信度: 96%</span></div>
+            <div class="radar-body">
+                <strong>定義：</strong>共識厚度極限 (1.43 Bits)、系統無序度比例與洗盤似然比主控樞紐。<br/>
+                <strong>📌 意義：</strong>無序度比例為 0.814，共識極度擁擠觸發脆斷開關 S_brittle。
+            </div>
+            <div class="radar-action">
+                🎯 <strong>指引：</strong>若脆斷開關觸發，強制執行半凱利倉位上限 (<=12.5%) 並買入保護性 Put。
+            </div>
+        </div>
+        
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>⏱️ 十階段反脆弱實戰執行 SOP (當前定位)</h2>
+            <div style="background: rgba(255, 255, 255, 0.02); padding: 16px; border-radius: 8px;">
+                <div style="font-size: 16px; font-weight: 700; color: var(--accent-gold);">Phase 06 [短期 1–14 日曆天：回購管網擠兌左尾防禦]</div>
+                <div style="font-size: 13px; color: var(--text-primary); margin-top: 6px;"><strong>🎯 當前作戰指引：</strong>增廣擠兌指數 LSI >= 1.2 或 SOFR 溢價，多頭槓桿強制壓縮至 <= 1.0x，嚴禁持有白銀與金礦股！</div>
+                <div style="font-size: 13px; color: var(--accent-cyan); margin-top: 6px;"><strong>⏳ 下一階段觸發條件：</strong>月末 SLR 考核通過、SOFR-IORB 利差轉負，且 TGA 與發債吸水合力釋放</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔍 數據源新鮮度、防前視延遲與誠實披露清單</h2>
+            <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 10px;">
+                全系統置信度新鮮度折扣乘數：<code>0.600</code>（依 D1 裁決：永遠照算、絕不報無法判定，滯後數據自動折減置信度）
+            </div>
+            <table>
+                <tr>
+                    <th>數據代碼</th>
+                    <th>指標名稱</th>
+                    <th>已發布延遲</th>
+                    <th>重要等級</th>
+                    <th>潛在判斷影響與披露說明</th>
+                </tr>
+                
+        <tr>
+            <td><code>DFII10</code></td>
+            <td>10Y TIPS 實際殖利率</td>
+            <td>4.2 天</td>
+            <td>🔴 Tier-1</td>
+            <td style="color: var(--accent-gold);">數據延遲 4.2 天（上限 4.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>DGS10</code></td>
+            <td>10Y 名義美債殖利率</td>
+            <td>4.2 天</td>
+            <td>⚪ Tier-2</td>
+            <td style="color: var(--accent-gold);">數據延遲 4.2 天（上限 4.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>THREEFYTP10</code></td>
+            <td>Kim-Wright 10Y 期限溢價</td>
+            <td>11.2 天</td>
+            <td>🔴 Tier-1</td>
+            <td style="color: var(--accent-gold);">數據延遲 11.2 天（上限 10.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>DGS3MO</code></td>
+            <td>3M 國庫券利率 (橫盤機會成本)</td>
+            <td>4.2 天</td>
+            <td>🔴 Tier-1</td>
+            <td style="color: var(--accent-gold);">數據延遲 4.2 天（上限 4.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>DGS2</code></td>
+            <td>2Y 美債利率 (加息預期)</td>
+            <td>4.2 天</td>
+            <td>⚪ Tier-2</td>
+            <td style="color: var(--accent-gold);">數據延遲 4.2 天（上限 4.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>SOFR</code></td>
+            <td>擔保隔夜融資利率 SOFR</td>
+            <td>4.2 天</td>
+            <td>🔴 Tier-1</td>
+            <td style="color: var(--accent-gold);">數據延遲 4.2 天（上限 4.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>M2SL</code></td>
+            <td>M2 貨幣供應量</td>
+            <td>84.2 天</td>
+            <td>⚪ Tier-2</td>
+            <td style="color: var(--accent-gold);">數據延遲 84.2 天（上限 75.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>DCOILWTICO</code></td>
+            <td>WTI 原油現貨價格</td>
+            <td>7.2 天</td>
+            <td>🔴 Tier-1</td>
+            <td style="color: var(--accent-gold);">數據延遲 7.2 天（上限 4.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>PCOPPUSDM</code></td>
+            <td>全球現貨銅價</td>
+            <td>84.2 天</td>
+            <td>⚪ Tier-2</td>
+            <td style="color: var(--accent-gold);">數據延遲 84.2 天（上限 75.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>BAMLH0A0HYM2</code></td>
+            <td>高收益債 OAS 利差</td>
+            <td>4.2 天</td>
+            <td>🔴 Tier-1</td>
+            <td style="color: var(--accent-gold);">數據延遲 4.2 天（上限 4.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>BAMLH0A3HYC</code></td>
+            <td>CCC 尾部信用債 OAS 利差</td>
+            <td>4.2 天</td>
+            <td>🔴 Tier-1</td>
+            <td style="color: var(--accent-gold);">數據延遲 4.2 天（上限 4.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>DGS5</code></td>
+            <td>5Y 美債殖利率 (企業再融資基準)</td>
+            <td>4.2 天</td>
+            <td>⚪ Tier-2</td>
+            <td style="color: var(--accent-gold);">數據延遲 4.2 天（上限 4.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>NFCI</code></td>
+            <td>芝加哥聯儲金融條件指數</td>
+            <td>11.2 天</td>
+            <td>⚪ Tier-2</td>
+            <td style="color: var(--accent-gold);">數據延遲 11.2 天（上限 10.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>GVZCLS</code></td>
+            <td>黃金隱含波動率 GVZ</td>
+            <td>4.2 天</td>
+            <td>🔴 Tier-1</td>
+            <td style="color: var(--accent-gold);">數據延遲 4.2 天（上限 4.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+        <tr>
+            <td><code>VIXCLS</code></td>
+            <td>美股波動率指數 VIX</td>
+            <td>4.2 天</td>
+            <td>🔴 Tier-1</td>
+            <td style="color: var(--accent-gold);">數據延遲 4.2 天（上限 4.0 天），可能導致時效敏感指標微幅鈍化</td>
+        </tr>
+        
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>Matrix 金融量化體系第 18 號專責理論 · PMLP-MA Engine v1.0.0 · 零歷史快照實時流</p>
+            <p style="color: var(--accent-gold); font-size: 11px;">【重要聲明】本研報所有量化指標、期權引力階梯與部位建議均基於統計物理與第一性無套利模型推導，僅供研究參考，非個人投資建議。衍生品與槓桿交易具備本金虧損風險。</p>
+        </div>
+    </div>
+    
+</body>
+</html>
